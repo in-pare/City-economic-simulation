@@ -1,0 +1,6 @@
+{
+  "name": "Kota Hidup",
+  "description": "Game simulasi kota pulau 2D dengan warga berprofesi, ekonomi dinamis, kebijakan fiskal-moneter, dan tata kelola kota interaktif.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

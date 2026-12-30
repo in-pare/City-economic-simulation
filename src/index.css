@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #3f9bb8;
+    color: #f0f5fa;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button,
+  input,
+  select {
+    font-family: inherit;
+  }
+
+  /* Custom game range slider — thumb-only dragging so scrolling over sliders never changes values */
+  input[type="range"].game-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    border-radius: 3px;
+    background: transparent;
+    outline: none;
+    cursor: pointer;
+    pointer-events: none;
+    touch-action: pan-y;
+  }
+
+  input[type="range"].game-slider::-webkit-slider-runnable-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #233b56;
+  }
+
+  input[type="range"].game-slider::-moz-range-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: #233b56;
+  }
+
+  input[type="range"].game-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    margin-top: -6px;
+    border-radius: 50%;
+    background: #f5b025;
+    border: 2px solid #132232;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: pan-x;
+    transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  input[type="range"].game-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+  }
+
+  input[type="range"].game-slider::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #f5b025;
+    border: 2px solid #132232;
+    cursor: grab;
+    pointer-events: auto;
+    touch-action: pan-x;
+  }
+
+  .game-scroll {
+    touch-action: pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Subtle dark scrollbars for side drawers */
+  .game-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .game-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .game-scroll::-webkit-scrollbar-thumb {
+    background: #2c4a6b;
+    border-radius: 3px;
+  }
+
+  .game-scroll::-webkit-scrollbar-thumb:hover {
+    background: #3d628a;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes kasDeltaPop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 0) scale(0.92);
+  }
+  18% {
+    opacity: 1;
+    transform: translate(-50%, 6px) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate(-50%, 16px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, 24px) scale(0.95);
+  }
+}
+
+.kas-delta-pop {
+  animation: kasDeltaPop 1.4s ease-out forwards;
+}
+
